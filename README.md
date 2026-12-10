@@ -113,6 +113,24 @@ Applies, verifies and rolls back source patches to third-party Moodle plugins on
 
 </details>
 
+### [Smooth dashboard for Moodle](https://github.com/mezbaur2004/moodle-smooth_dashboard)
+
+Dashboard block, built for Pedago Academy, that shows students their day across all courses: the next Zoom class, work due soon, course progress and leaderboard places. Teachers see their classes and grading, and parents can view their children's dashboards.
+
+<sub>Moodle · Moodle app · JavaScript · PHPUnit</sub><br>
+<sub>*Designed, reviewed and tested by me; implemented with AI assistance (Claude).*</sub>
+
+<details>
+<summary>How it works</summary>
+
+- Stores no data of its own: reads mod_zoom's calendar events, Moodle's calendar action events (the Timeline block's API) and activity completion, so overrides, extensions and access restrictions are respected.
+- Leaderboard places and attendance come from the leaderboard and attendance plugins above, through their own APIs, so their access checks apply.
+- Parent view: a parent sees a child's dashboard read-only, with only the grades the child can see; everyone else keeps exactly the dashboard they had.
+- Native cards in the Moodle app, dark mode, WCAG AA contrast, and statuses written out rather than shown by colour alone.
+- PHPUnit tests for schedules, deadlines, courses, rankings and the parent view.
+
+</details>
+
 ### [Upstream contribution to mod_zoom](https://github.com/jrchamp/moodle-mod_zoom/pull/730)
 
 Reported that the Zoom activity plugin records attendance for recurring meetings but never writes grades for it ([issue #728](https://github.com/jrchamp/moodle-mod_zoom/issues/728)), and proposed a fix. After discussing it with the maintainer, I opened a focused PR: it grades each occurrence separately and sums them, covers both grading methods, leaves existing activities unchanged, and passes the plugin's CI. In review.
